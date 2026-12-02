@@ -1,0 +1,108 @@
+{
+  "video_id": "81953570-9c2b-4476-9a1d-1989790243bc",
+  "source_filename": "sample.mp4",
+  "storage_path": "D:\\Drone Security Analyst Agent\\drone-security-analyst-phase1\\drone-security-analyst-phase1\\backend\\data\\videos\\81953570-9c2b-4476-9a1d-1989790243bc.mp4",
+  "duration_seconds": 8.0,
+  "sampling_interval_seconds": 1.0,
+  "max_frames": 8,
+  "requested_mode": "demo",
+  "observation_mode": "simulated",
+  "fallback_reason": null,
+  "model_info": {
+    "provider": "simulated",
+    "simulated": true
+  },
+  "frame_count": 8,
+  "event_count": 8,
+  "alert_count": 8,
+  "frames": [
+    {
+      "frame_number": 0,
+      "timestamp_seconds": 0.0,
+      "image_path": "D:\\Drone Security Analyst Agent\\drone-security-analyst-phase1\\drone-security-analyst-phase1\\backend\\data\\frames\\81953570-9c2b-4476-9a1d-1989790243bc\\frames\\frame_000000.jpg",
+      "width": 320,
+      "height": 240,
+      "provider": "simulated",
+      "caption": "[simulated] demo frame with 1 synthetic object(s)",
+      "observation_count": 1,
+      "event_count": 1
+    },
+    {
+      "frame_number": 1,
+      "timestamp_seconds": 1.0,
+      "image_path": "D:\\Drone Security Analyst Agent\\drone-security-analyst-phase1\\drone-security-analyst-phase1\\backend\\data\\frames\\81953570-9c2b-4476-9a1d-1989790243bc\\frames\\frame_000001.jpg",
+      "width": 320,
+      "height": 240,
+      "provider": "simulated",
+      "caption": "[simulated] demo frame with 1 synthetic object(s)",
+      "observation_count": 1,
+      "event_count": 0
+    },
+    {
+      "frame_number": 2,
+      "timestamp_seconds": 2.0,
+      "image_path": "D:\\Drone Security Analyst Agent\\drone-security-analyst-phase1\\drone-security-analyst-phase1\\backend\\data\\frames\\81953570-9c2b-4476-9a1d-1989790243bc\\frames\\frame_000002.jpg",
+      "width": 320,
+      "height": 240,
+      "provider": "simulated",
+      "caption": "[simulated] demo frame with 1 synthetic object(s)",
+      "observation_count": 1,
+      "event_count": 1
+    },
+    {
+      "frame_number": 3,
+      "timestamp_seconds": 3.0,
+      "image_path": "D:\\Drone Security Analyst Agent\\drone-security-analyst-phase1\\drone-security-analyst-phase1\\backend\\data\\frames\\81953570-9c2b-4476-9a1d-1989790243bc\\frames\\frame_000003.jpg",
+      "width": 320,
+      "height": 240,
+      "provider": "simulated",
+      "caption": "[simulated] demo frame with 1 synthetic object(s)",
+      "observation_count": 1,
+      "event_count": 1
+    },
+    {
+      "frame_number": 4,
+      "timestamp_seconds": 4.0,
+      "image_path": "D:\\Drone Security Analyst Agent\\drone-security-analyst-phase1\\drone-security-analyst-phase1\\backend\\data\\frames\\81953570-9c2b-4476-9a1d-1989790243bc\\frames\\frame_000004.jpg",
+      "width": 320,
+      "height": 240,
+      "provider": "simulated",
+      "caption": "[simulated] demo frame with 0 synthetic object(s)",
+      "observation_count": 0,
+      "event_count": 0
+    },
+    {
+      "frame_number": 5,
+      "timestamp_seconds": 5.0,
+      "image_path": "D:\\Drone Security Analyst Agent\\drone-security-analyst-phase1\\drone-security-analyst-phase1\\backend\\data\\frames\\81953570-9c2b-4476-9a1d-1989790243bc\\frames\\frame_000005.jpg",
+      "width": 320,
+      "height": 240,
+      "provider": "simulated",
+      "caption": "[simulated] demo frame with 2 synthetic object(s)",
+      "observation_count": 2,
+      "event_count": 2
+    },
+    {
+      "frame_number": 6,
+      "timestamp_seconds": 6.0,
+      "image_path": "D:\\Drone Security Analyst Agent\\drone-security-analyst-phase1\\drone-security-analyst-phase1\\backend\\data\\frames\\81953570-9c2b-4476-9a1d-1989790243bc\\frames\\frame_000006.jpg",
+      "width": 320,
+      "height": 240,
+      "provider": "simulated",
+      "caption": "[simulated] demo frame with 2 synthetic object(s)",
+      "observation_count": 2,
+      "event_count": 1
+    },
+    {
+      "frame_number": 7,
+      "timestamp_seconds": 7.0,
+      "image_path": "D:\\Drone Security Analyst Agent\\drone-security-analyst-phase1\\drone-security-analyst-phase1\\backend\\data\\frames\\81953570-9c2b-4476-9a1d-1989790243bc\\frames\\frame_000007.jpg",
+      "width": 320,
+      "height": 240,
+      "provider": "simulated",
+      "caption": "[simulated] demo frame with 2 synthetic object(s)",
+      "observation_count": 2,
+      "event_count": 2
+    }
+  ]
+}

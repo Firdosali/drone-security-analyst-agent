@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.env
+*.egg-info/
+build/
+dist/
+
+# Runtime media and raw telemetry (never commit customer footage)
+data/videos/*
+data/frames/*
+data/telemetry/private/*
+!data/videos/.gitkeep
+!data/frames/.gitkeep
+!data/telemetry/private/.gitkeep
+
+# Model weights and caches
+models/
+checkpoints/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+*.log
+.DS_Store
+docs/*.local.md

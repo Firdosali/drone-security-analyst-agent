@@ -1,0 +1,11 @@
+Generated: 2026-12-02T10:10:40.868250Z
+Model: microsoft/Florence-2-base  status: ok
+Requested device: auto  actual: cpu
+CUDA available: False  device name: None
+Load seconds: 9.5
+Image: data\frames\64a6e4db-4150-48a1-83dd-da4a3c17c15b\frames\frame_000000.jpg
+
+Detailed caption: The image is a simple graphic design with a dark blue background and a light beige rectangle in the center. The rectangle is rectangular in shape and appears to be made of a smooth, glossy material. The edges of the rectangle are slightly curved, creating a sense of depth and dimension. The overall design is simple and minimalistic.
+
+Object detections: 1
+  - picture frame bbox=[0.1599999964237213, 74.27999877929688, 60.959999084472656, 116.04000091552734]
