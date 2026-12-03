@@ -242,31 +242,47 @@ export function TelemetryPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-            <Panel className="xl:col-span-6">
-              <PanelHeader
-                icon={MapPin}
-                title="GPS route history"
-                subtitle={`${routePoints.length} positioned samples · schematic, not a basemap`}
-                actions={<SourceBadge source={simulated ? "simulated" : "telemetry"} simulated={simulated} />}
-              />
-              <RoutePlot points={routePoints} simulated={simulated} />
-            </Panel>
-
-            <div className="space-y-4 xl:col-span-6">
-              <Panel>
-                <TelemetryChart data={batterySeries} label="Battery remaining" color="#34d399" unit="percent" />
+          {droneId ? (
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+              <Panel className="xl:col-span-6">
+                <PanelHeader
+                  icon={MapPin}
+                  title="GPS route history"
+                  subtitle={`${routePoints.length} positioned samples · schematic, not a basemap`}
+                  actions={<SourceBadge source={simulated ? "simulated" : "telemetry"} simulated={simulated} />}
+                />
+                <RoutePlot points={routePoints} simulated={simulated} />
               </Panel>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+              <div className="space-y-4 xl:col-span-6">
                 <Panel>
-                  <TelemetryChart data={altitudeSeries} label="Altitude" color="#22d3ee" unit="metres" />
+                  <TelemetryChart data={batterySeries} label="Battery remaining" color="#34d399" unit="percent" />
                 </Panel>
-                <Panel>
-                  <TelemetryChart data={speedSeries} label="Ground speed" color="#f5a524" unit="m/s" />
-                </Panel>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <Panel>
+                    <TelemetryChart data={altitudeSeries} label="Altitude" color="#22d3ee" unit="metres" />
+                  </Panel>
+                  <Panel>
+                    <TelemetryChart data={speedSeries} label="Ground speed" color="#f5a524" unit="m/s" />
+                  </Panel>
+                </div>
               </div>
             </div>
-          </div>
+          ) : (
+            <Panel>
+              <div className="flex items-start gap-3 p-4">
+                <Signal size={18} className="mt-1 text-cyan-300" />
+                <div>
+                  <h3 className="text-sm font-semibold text-frost">Fleet telemetry overview</h3>
+                  <p className="mt-1 text-xs text-mist/70">
+                    Select an individual drone above to view its GPS route, battery,
+                    altitude and speed charts. This keeps data from different drones
+                    separate and avoids combining unrelated flight paths.
+                  </p>
+                </div>
+              </div>
+            </Panel>
+          )}
 
           <Panel>
             <PanelHeader
