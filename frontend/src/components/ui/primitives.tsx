@@ -276,7 +276,10 @@ export function Tabs<T extends string>({
           <button
             key={item.id}
             type="button"
-            onClick={() => onChange(item.id)}
+            onClick={() => {
+  console.log("[Tabs] clicked:", item.id);
+  onChange(item.id);
+}}
             className={`relative -mb-px flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-[11.5px] font-medium transition-colors ${
               selected
                 ? "border-signal text-frost"
