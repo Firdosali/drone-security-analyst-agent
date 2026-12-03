@@ -87,6 +87,26 @@ export function TelemetryPage() {
   }, [drones.data, state.data]);
 
   const latest = latestRecord(records);
+
+  const fleetLatestRecords = useMemo(() => {
+    const latestByDrone = new Map<string, TelemetryRead>();
+    records.forEach((record) => {
+      const previous = latestByDrone.get(record.drone_id);
+      if (!previous || new Date(record.recorded_at).getTime() >
+        new Date(previous.recorded_at).getTime()) {
+        latestByDrone.set(record.drone_id, record);
+      }
+    });
+    return [...latestByDrone.values()];
+  }, [records]);
+
+  const batteryReadings = fleetLatestRecords
+    .map((record) => record.battery_percent)
+    .filter((value): value is number => value !== null);
+
+  const fleetAverageBattery = batteryReadings.length
+    ? batteryReadings.reduce((sum, value) => sum + value, 0) / batteryReadings.length
+    : null;
   const routePoints = records
     .filter((record) => record.latitude !== null && record.longitude !== null)
     .map((record) => ({
@@ -193,54 +213,25 @@ export function TelemetryPage() {
         </Panel>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-            <StatCard
-              label="Battery"
-              value={latest.battery_percent === null ? "—" : `${fmtDecimal(latest.battery_percent, 0)}%`}
-              hint={`latest ${timeAgo(latest.recorded_at)}`}
-              icon={Battery}
-              tone={(latest.battery_percent ?? 100) < 25 ? "danger" : "ok"}
-            />
-            <StatCard
-              label="Altitude"
-              value={latest.altitude_m === null ? "—" : `${fmtDecimal(latest.altitude_m)} m`}
-              hint="barometric / GPS sample"
-              icon={Navigation}
-              tone="signal"
-            />
-            <StatCard
-              label="Ground speed"
-              value={latest.speed_mps === null ? "—" : `${fmtDecimal(latest.speed_mps)} m/s`}
-              hint="latest stored sample"
-              icon={Gauge}
-              tone="neutral"
-            />
-            <StatCard
-              label="Heading"
-              value={latest.heading_deg === null ? "—" : `${fmtDecimal(latest.heading_deg, 0)}°`}
-              hint="0° = north"
-              icon={Compass}
-              tone="neutral"
-            />
-            <StatCard
-              label="Flight status"
-              value={titleCase(latest.flight_status)}
-              hint={`GPS ${latest.gps_status ?? "unknown"} · camera ${latest.camera_status ?? "unknown"}`}
-              icon={Satellite}
-              tone={latest.flight_status === "in_flight" ? "ok" : "neutral"}
-            />
-            <StatCard
-              label="Drone"
-              value={<span className="text-[18px]">{latest.drone_id}</span>}
-              hint={
-                latest.location_label
-                  ? `scene: ${latest.location_label}`
-                  : `last contact ${timeAgo(latest.recorded_at)}`
-              }
-              icon={MapPin}
-              tone="signal"
-            />
-          </div>
+          {droneId ? (
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+              <StatCard label="Battery" value={latest.battery_percent === null ? "—" : `${fmtDecimal(latest.battery_percent, 0)}%`} hint={`latest ${timeAgo(latest.recorded_at)}`} icon={Battery} tone={(latest.battery_percent ?? 100) < 25 ? "danger" : "ok"} />
+              <StatCard label="Altitude" value={latest.altitude_m === null ? "—" : `${fmtDecimal(latest.altitude_m)} m`} hint="barometric / GPS sample" icon={Navigation} tone="signal" />
+              <StatCard label="Ground speed" value={latest.speed_mps === null ? "—" : `${fmtDecimal(latest.speed_mps)} m/s`} hint="latest stored sample" icon={Gauge} tone="neutral" />
+              <StatCard label="Heading" value={latest.heading_deg === null ? "—" : `${fmtDecimal(latest.heading_deg, 0)}°`} hint="0° = north" icon={Compass} tone="neutral" />
+              <StatCard label="Flight status" value={titleCase(latest.flight_status)} hint={`GPS ${latest.gps_status ?? "unknown"} · camera ${latest.camera_status ?? "unknown"}`} icon={Satellite} tone={latest.flight_status === "in_flight" ? "ok" : "neutral"} />
+              <StatCard label="Drone" value={<span className="text-[18px]">{latest.drone_id}</span>} hint={latest.location_label ? `scene: ${latest.location_label}` : `last contact ${timeAgo(latest.recorded_at)}`} icon={MapPin} tone="signal" />
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+              <StatCard label="Drones reporting" value={fleetLatestRecords.length} hint="with stored telemetry" icon={Radio} tone="signal" />
+              <StatCard label="Average battery" value={fleetAverageBattery === null ? "—" : `${fmtDecimal(fleetAverageBattery, 0)}%`} hint={`${batteryReadings.length} available readings`} icon={Battery} tone={fleetAverageBattery !== null && fleetAverageBattery < 25 ? "danger" : "ok"} />
+              <StatCard label="Low battery" value={fleetLatestRecords.filter(r => r.battery_percent !== null && r.battery_percent < 25).length} hint="below 25%" icon={Battery} tone="danger" />
+              <StatCard label="In flight" value={fleetLatestRecords.filter(r => r.flight_status === "in_flight").length} hint="latest status per drone" icon={Navigation} tone="ok" />
+              <StatCard label="Returning" value={fleetLatestRecords.filter(r => r.flight_status === "returning").length} hint="latest status per drone" icon={Compass} tone="signal" />
+              <StatCard label="Telemetry samples" value={records.length} hint="in selected time window" icon={Signal} tone="neutral" />
+            </div>
+          )}
 
           {droneId ? (
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
