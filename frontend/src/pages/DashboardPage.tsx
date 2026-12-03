@@ -322,12 +322,12 @@ export function DashboardPage() {
           unavailableReason="Priority counts unavailable"
         />
         <StatCard
-          label="Drones reporting"
+          label="Active drones"
           value={drones.unique === null ? null : `${drones.active ?? 0}/${drones.unique}`}
           hint={
             drones.simulated
-              ? "Simulated telemetry · active in last 15 min"
-              : "Active in last 15 min / unique drones"
+              ? "Simulated samples · active in last 15 min"
+              : "Reporting within the last 15 minutes"
           }
           icon={Radio}
           tone="ok"
